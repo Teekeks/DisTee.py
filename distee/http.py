@@ -11,6 +11,7 @@ import logging
 from .message import Message
 from .route import Route
 from .channel import get_channel
+from .utils import get_loop
 
 if typing.TYPE_CHECKING:
     from .file import File
@@ -50,7 +51,7 @@ class HTTPClient:
 
     def __init__(self, client: 'BaseClient', loop=None):
         self.client: 'BaseClient' = client
-        self.loop = asyncio.get_event_loop() if loop is None else loop
+        self.loop = get_loop() if loop is None else loop
         self.user_agent = 'DiscordBot (https://github.com/Teekeks/DisTee.py v{version})'.format(version=utils.VERSION)
         self.__session: Optional[ClientSession] = None
         self.token: Optional[str] = None

@@ -14,7 +14,7 @@ from .route import Route
 from .http import HTTPClient
 from .errors import ClientException, ReconnectWebSocket, ConnectionClosed, PriviledgedIntentsRequired
 from .message import Message
-from .utils import Snowflake, command_lists_equal
+from .utils import Snowflake, command_lists_equal, get_loop
 from .flags import Intents
 from .enums import InteractionType, Event, ApplicationCommandType, PresenceStatus
 from .guild import Guild, Member, VoiceState
@@ -87,7 +87,7 @@ class Client(BaseClient):
         super().__init__()
         self.ws = None
         self.build_member_cache: bool = True
-        self.loop = asyncio.get_event_loop()
+        self.loop = get_loop()
         self.intents: Intents = None
         self.register_raw_gateway_event_listener('READY', self._on_ready)
         self.register_raw_gateway_event_listener('GUILD_CREATE', self._on_guild_create)

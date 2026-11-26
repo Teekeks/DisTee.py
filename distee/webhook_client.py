@@ -7,6 +7,7 @@ from nacl.exceptions import BadSignatureError
 import json
 
 from distee.base_client import BaseClient
+from distee.utils import get_loop
 
 
 class WebhookClient(BaseClient):
@@ -42,7 +43,7 @@ class WebhookClient(BaseClient):
         self.public_key = public_key
         self.verify_key = VerifyKey(bytes.fromhex(public_key))
         self.app.add_routes([web.post('/', self.handle_callback)])
-        loop = asyncio.get_event_loop()
+        loop = get_loop()
         asyncio.ensure_future(self.startup(), loop=loop)
         web.run_app(self.app, port=port, host=host, loop=loop)
 

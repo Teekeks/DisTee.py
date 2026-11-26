@@ -1,5 +1,7 @@
 import datetime
 import json
+import sys
+import asyncio
 from typing import TYPE_CHECKING, Union
 
 
@@ -35,6 +37,18 @@ def command_lists_equal(local, remote) -> bool:
 
 def get_components(comps):
     return [x if isinstance(x, dict) else x.to_json() for x in comps] if comps is not None else None
+
+
+def get_loop():
+    if sys.version_info < (3, 10):
+        return asyncio.get_event_loop()
+    else:
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        return loop
 
 
 class Snowflake:
